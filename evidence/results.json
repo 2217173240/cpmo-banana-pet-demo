@@ -3,7 +3,7 @@
     "status": "connected",
     "active": true,
     "speaking": true,
-    "rms": 0.23460948658272662,
+    "rms": 0.08854735113109813,
     "tasks": [
       [
         "fixture-task",

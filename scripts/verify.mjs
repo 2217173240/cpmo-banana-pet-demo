@@ -26,7 +26,8 @@ try {
   await page.evaluate(()=>window.__cpmPet.onCommand('role:banana-demo'));
   const canvas=page.locator('.pet-canvas-wrap canvas');await canvas.waitFor({timeout:15000});await page.waitForTimeout(1800);
   const b=await canvas.boundingBox();check(b,'No rendered canvas');
-  await fs.mkdir('out',{recursive:true});await page.screenshot({path:'out/aster.png'});
+  await page.evaluate(()=>{const c=document.createElement('div');c.style.cssText='position:fixed;top:9px;left:10px;font:12px system-ui;color:#555;background:rgba(255,255,255,.96);padding:4px;z-index:99999;pointer-events:none';c.textContent='DeepSeek-chan · 上善无形 / ZipZipPipe · CC BY-NC-SA 4.0 | fan art';document.body.append(c);});
+  await fs.mkdir('out',{recursive:true});await page.screenshot({path:'out/ai-deepseek.png'});
   await page.evaluate(async()=>{const m=await import('/src/store/interactionSession.ts');window.testStore=m.useInteractionSessionStore;window.testRms=m.getPlaybackLevel;});
   await page.mouse.move(b.x+b.width*.9,b.y+b.height*.25,{steps:12});await page.waitForTimeout(650);await page.screenshot({path:'out/gaze.png'});
   await page.mouse.click(b.x+b.width*.5,b.y+b.height*.5);

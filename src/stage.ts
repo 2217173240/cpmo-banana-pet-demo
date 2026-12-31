@@ -30,9 +30,10 @@ export function createStage(host:{getPlaybackLevel:()=>number}) {
     frame=requestAnimationFrame(tick);
   }
   return {
-    init(c:HTMLCanvasElement,width:number,height:number) {canvas=c;player=new CuteRigPlayer(canvas,{autoPlay:false,cursorFollow:false,view:{zoom:1.06,panY:-.04},renderOptions:{head9AxisEnabled:true,backgroundStyle:'transparent'}});this.resize(width,height);frame=requestAnimationFrame(tick);},
+    init(c:HTMLCanvasElement,width:number,height:number) {canvas=c;player=new CuteRigPlayer(canvas,{autoPlay:false,cursorFollow:false,view:{zoom:1.14,panY:-.08},renderOptions:{head9AxisEnabled:true,backgroundStyle:'transparent'}});this.resize(width,height);frame=requestAnimationFrame(tick);},
     resize(width:number,height:number){w=Math.max(1,width);h=Math.max(1,height);canvas.width=Math.round(w);canvas.height=Math.round(h);canvas.style.width=w+'px';canvas.style.height=h+'px';},
-    async loadRole(role:{baseUrl:string,custom?:{model:string}}){const token=++seq;const model=role.custom?.model;if(!model)throw Error('Missing rig');await player.loadRigUrl(new URL(role.baseUrl+'/'+model,location.origin).href);if(token===seq){sampled=-1;}},
+    async loadRole(role:{baseUrl:string,custom?:{model:string}}){const token=++seq;const model=role.custom?.model;if(!model)throw Error('Missing rig');const base=new URL(role.baseUrl+'/',location.origin); const pack=await fetch(new URL('pack.json',base)).then(r=>{if(!r.ok)throw Error('Missing original pack settings');return r.json()});
+      await player.loadRigUrl(new URL(model,base).href,{renderConfig:pack.render,resolveAssetUrl:src=>{const match=/^\.\/characters\/ai-deepseek\/(parts\/[a-zA-Z0-9_-]+\.png)$/.exec(src);if(!match)throw Error('Unexpected asset path in original DeepSeek-chan rig');return new URL(match[1],base).href}});if(token===seq){sampled=-1;}},
     setStatus(s:string){status=s;},setMicLevel(v:number){mic=clamp(v,0,1);},setAnimationStrength(v:number){strength=clamp(v,0,1);},setReduceMotion(v:boolean){reduced=v; player.setPhysicsConfig({enabled:!v});},
     setLookAt(gx:number,gy:number){x=clamp(gx);y=clamp(gy);},clearLookAt(){x=y=0;},
     playTap(){tap=.6;},
