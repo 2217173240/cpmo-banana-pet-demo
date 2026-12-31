@@ -1,16 +1,18 @@
 # Banana renderer demo for CPM-o Desktop
 
-[Upstream discussion #41](https://github.com/OpenBMB/CPM-o-Desktop/issues/41) · [Renderer host PR #42](https://github.com/OpenBMB/CPM-o-Desktop/pull/42)
+The original **39-layer DeepSeek-chan (DeepSeek 娘)** from LCLive2D runs in the existing CPM-o Desktop pet UI, with actual Banana Player rendering, gaze, tap, playback RMS, interruption, and background-task state.
 
-This optional adapter integrates actual Banana Live2D Player 0.18.0 with the existing CPM-o Desktop pet host, using the **original 39-layer DeepSeek-chan (DeepSeek 娘) from the LCLive2D AI Girls collection**. It reuses the existing pet controls, session state, pointer gaze, motion, tap/wake, alpha hit-testing, and actual playback RMS without starting another model or harness. No remote script loader: the installer opts in to one trusted compile-time factory.
+[![35-second DeepSeek-chan integration demo — click to open the full HD video](evidence/deepseek-demo.gif)](evidence/deepseek-demo.mp4)
 
-## Actual offline demo
+**[Watch full 720p MP4](evidence/deepseek-demo.mp4)** · [Upstream PR #42](https://github.com/OpenBMB/CPM-o-Desktop/pull/42) · [Discussion #41](https://github.com/OpenBMB/CPM-o-Desktop/issues/41)
 
-[Full 35-second DeepSeek-chan video](evidence/deepseek-demo.mp4) · [gaze screenshot](evidence/gaze.png) · [idle screenshot](evidence/deepseek-chan.png)
+*Actual browser recording; synthetic service events and PCM test input, no live model or physical microphone. Original whale-girl character: [上善无形 / 上善](https://space.bilibili.com/4456176); maid redesign and [illustration](https://www.pixiv.net/artworks/148186519): [ZipZipPipe](https://www.pixiv.net/users/18604994). Character demonstration media: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), non-commercial, unofficial fan art. [Original asset pack](https://github.com/Misakago/langcore-live2d-studio/tree/aed354ca372f03bfe33e3b733ba5a4d0ac8b54aa/public/characters/ai-deepseek) · [Original license](https://github.com/Misakago/langcore-live2d-studio/blob/aed354ca372f03bfe33e3b733ba5a4d0ac8b54aa/public/characters/ai-deepseek/LICENSE.md) · [Media credits](evidence/NOTICE.md).*
 
-![Original DeepSeek-chan in the real CPM-o speaking/task UI](evidence/speaking.png)
+## About the integration
 
-Character credits: original whale-girl design **[上善无形 / 上善](https://space.bilibili.com/4456176)**; maid redesign and [illustration](https://www.pixiv.net/artworks/148186519) **[ZipZipPipe](https://www.pixiv.net/users/18604994)**. The character and depiction in the demonstration media are **CC BY-NC-SA 4.0, non-commercial fan art**, not an official DeepSeek character. [Asset source](https://github.com/Misakago/langcore-live2d-studio/tree/aed354ca372f03bfe33e3b733ba5a4d0ac8b54aa/public/characters/ai-deepseek) · [Original license](https://github.com/Misakago/langcore-live2d-studio/blob/aed354ca372f03bfe33e3b733ba5a4d0ac8b54aa/public/characters/ai-deepseek/LICENSE.md) · [Showcase](https://langcore-live2d-studio.togetherconsider.workers.dev/?char=ai-deepseek) · [Media license and credits](evidence/NOTICE.md).
+This optional adapter uses Banana Live2D Player 0.18.0 and reuses the original CPM-o Desktop role menu, session, controls, pointer gaze, motion, tap/wake, alpha hit-testing, and playback RMS without starting another model or harness. There is no remote script loader; the installer opts in to one trusted compile-time factory.
+
+[Speaking screenshot](evidence/speaking.png) · [Gaze screenshot](evidence/gaze.png) · [Idle screenshot](evidence/deepseek-chan.png) · [Studio showcase](https://langcore-live2d-studio.togetherconsider.workers.dev/?char=ai-deepseek)
 
 The [machine-readable acceptance output](evidence/results.json) records actual UI/pipeline tests: sustained real browser playback RMS 0.089, original interruption command led to RMS 0 while the simulated background task stayed running, then final idle; zero uncaught JS errors. The video records a separate actual test using locally synthesized TTS PCM. Neither uses a real model or microphone.
 
