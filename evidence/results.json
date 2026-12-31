@@ -1,0 +1,44 @@
+{
+  "playing": {
+    "status": "connected",
+    "active": true,
+    "speaking": true,
+    "rms": 0.11385568132059037,
+    "tasks": [
+      [
+        "fixture-task",
+        "running"
+      ]
+    ]
+  },
+  "cut": {
+    "status": "connected",
+    "active": true,
+    "speaking": false,
+    "rms": 0,
+    "tasks": [
+      [
+        "fixture-task",
+        "running"
+      ]
+    ]
+  },
+  "end": {
+    "status": "idle",
+    "active": false,
+    "speaking": false,
+    "rms": 0,
+    "tasks": [
+      [
+        "fixture-task",
+        "done"
+      ]
+    ]
+  },
+  "commands": [
+    "session.start",
+    "control:interrupt",
+    "session.end"
+  ],
+  "errors": []
+}
