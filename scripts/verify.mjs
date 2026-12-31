@@ -26,9 +26,9 @@ try {
   await page.evaluate(()=>window.__cpmPet.onCommand('role:banana-demo'));
   const canvas=page.locator('.pet-canvas-wrap canvas');await canvas.waitFor({timeout:15000});await page.waitForTimeout(1800);
   const b=await canvas.boundingBox();check(b,'No rendered canvas');
-  await fs.mkdir('out',{recursive:true});await page.screenshot({path:'out/milu.png'});
+  await fs.mkdir('out',{recursive:true});await page.screenshot({path:'out/aster.png'});
   await page.evaluate(async()=>{const m=await import('/src/store/interactionSession.ts');window.testStore=m.useInteractionSessionStore;window.testRms=m.getPlaybackLevel;});
-  await page.mouse.move(b.x+b.width*.9,b.y+b.height*.25);await page.waitForTimeout(400);
+  await page.mouse.move(b.x+b.width*.9,b.y+b.height*.25,{steps:12});await page.waitForTimeout(650);await page.screenshot({path:'out/gaze.png'});
   await page.mouse.click(b.x+b.width*.5,b.y+b.height*.5);
   const read=()=>page.evaluate(()=>{const s=window.testStore.getState();return{status:s.status,active:s.session?.active,speaking:s.speaking,rms:window.testRms(),tasks:s.delegations.map(t=>[t.delegationId,t.status])}});
   await page.waitForFunction(()=>window.testStore.getState().session?.active===true,undefined,{timeout:15000});

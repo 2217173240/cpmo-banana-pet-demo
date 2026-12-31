@@ -1,1 +1,0 @@
-Milu is an original procedural test character. The generator (art.py), its generated layered PNGs and rig.json are included for reproducibility under the demo repository's GNU AGPL-3.0-only terms. No character from the Studio's restricted artwork collection is included.

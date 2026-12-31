@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+<linearGradient id="hair" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#eeeeff"/><stop offset=".45" stop-color="#aea6dc"/><stop offset="1" stop-color="#62588c"/></linearGradient>
+<linearGradient id="hairback" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#9385bf"/><stop offset="1" stop-color="#423a61"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6ec"/><stop offset=".78" stop-color="#ffe0d4"/><stop offset="1" stop-color="#e8a6a7"/></linearGradient>
+<linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#435477"/><stop offset=".5" stop-color="#273b57"/><stop offset="1" stop-color="#142239"/></linearGradient>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#91e4d6"/><stop offset=".5" stop-color="#429e9e"/><stop offset="1" stop-color="#1b5c69"/></linearGradient>
+<linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#c3d2de"/></linearGradient>
+<linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#70443c"/><stop offset=".55" stop-color="#bb7850"/><stop offset="1" stop-color="#f4ca77"/></linearGradient>
+<radialGradient id="blush"><stop stop-color="#ef948e" stop-opacity=".47"/><stop offset="1" stop-color="#ef948e" stop-opacity="0"/></radialGradient>
+</defs><g transform="translate(800 0) scale(-1 1)"><path d="M260 137 Q218 163 216 247 Q211 333 232 405 Q246 473 204 519 Q259 502 281 448 Q305 406 289 358 Q271 298 280 248 L311 174 Z" fill="url(#hair)" stroke="#393447" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M247 185 Q224 286 252 377 Q272 428 235 483 Q283 442 267 368 Q247 274 278 174 Z" fill="#dad2ef" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /><path d="M246 185 Q218 291 249 384 Q262 442 231 486" fill="none" stroke="#fffaff" stroke-width="3" stroke-linecap="round" opacity="0.8"/><path d="M272 225 Q252 297 277 357" fill="none" stroke="#8074a8" stroke-width="2" stroke-linecap="round" opacity="0.85"/></g></svg>

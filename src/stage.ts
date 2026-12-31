@@ -23,14 +23,14 @@ export function createStage(host:{getPlaybackLevel:()=>number}) {
     mouth=target===0 && status!=='speaking'?0:mouth+(target-mouth)*alpha;
     const nod=status==='listening'?(-3-mic*4):status==='thinking'?Math.sin(elapsed*1.2)*4:status==='tool'?Math.sin(elapsed*2)*3:0;
     const pulse=tap>0?Math.sin(tap/.6*Math.PI):0;
-    player.setParams({ParamEyeBallX:eyeX,ParamEyeBallY:-eyeY,ParamAngleX:eyeX*12*k,ParamAngleY:(-eyeY*7+nod)*k,ParamAngleZ:pulse*9*k,ParamBodyAngleZ:pulse*5*k,ParamMouthOpenY:mouth,ParamMouthForm:pulse*.6});
+    player.setParams({ParamEyeBallX:eyeX,ParamEyeBallY:-eyeY,ParamAngleX:eyeX*22*k,ParamAngleY:(-eyeY*14+nod)*k,ParamAngleZ:(-eyeX*6+pulse*9)*k,ParamBodyAngleX:eyeX*8*k,ParamBodyAngleY:-eyeY*4*k,ParamBodyAngleZ:(-eyeX*4+pulse*5)*k,ParamMouthOpenY:mouth,ParamMouthForm:pulse*.6});
     player.setExternalForce(pulse>0?{gravityX:0,gravityY:0,impulseX:pulse*.4,impulseY:0}:null);
     player.step(dt);
     if(elapsed-sampled>.09){measure();sampled=elapsed;}
     frame=requestAnimationFrame(tick);
   }
   return {
-    init(c:HTMLCanvasElement,width:number,height:number) {canvas=c;player=new CuteRigPlayer(canvas,{autoPlay:false,cursorFollow:false});this.resize(width,height);frame=requestAnimationFrame(tick);},
+    init(c:HTMLCanvasElement,width:number,height:number) {canvas=c;player=new CuteRigPlayer(canvas,{autoPlay:false,cursorFollow:false,view:{zoom:1.06,panY:-.04},renderOptions:{head9AxisEnabled:true,backgroundStyle:'transparent'}});this.resize(width,height);frame=requestAnimationFrame(tick);},
     resize(width:number,height:number){w=Math.max(1,width);h=Math.max(1,height);canvas.width=Math.round(w);canvas.height=Math.round(h);canvas.style.width=w+'px';canvas.style.height=h+'px';},
     async loadRole(role:{baseUrl:string,custom?:{model:string}}){const token=++seq;const model=role.custom?.model;if(!model)throw Error('Missing rig');await player.loadRigUrl(new URL(role.baseUrl+'/'+model,location.origin).href);if(token===seq){sampled=-1;}},
     setStatus(s:string){status=s;},setMicLevel(v:number){mic=clamp(v,0,1);},setAnimationStrength(v:number){strength=clamp(v,0,1);},setReduceMotion(v:boolean){reduced=v; player.setPhysicsConfig({enabled:!v});},
